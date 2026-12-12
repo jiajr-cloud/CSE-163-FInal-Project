@@ -46,18 +46,12 @@ CSE-163-FInal-Project/
 │   ├── validation_class_region_predictions.csv
 │   └── generated visualizations
 │
-├── check.py
 ├── eda.py
-├── eda_new.py
-├── missing_data.py
-├── next.py
 ├── prediction.py
 ├── prediction_visualizations.py
 ├── test_eda.py
 ├── validation.py
 ├── validation_visualizations.py
-├── visualize.py
-├── visualize2.py
 ├── visualizations.py
 └── README.md
 ```
@@ -105,16 +99,10 @@ Dataset documentation and downloads:
 
 ### Data exploration and processing
 
-- **`eda.py`**: Performs exploratory data analysis on the project datasets.
-- **`eda_new.py`**: Processes MERFISH and WMB metadata, calculates cell-class and brain-region counts, examines missing data, and generates percentage tables used by the prediction model.
-- **`missing_data.py`**: Examines missing values in the datasets.
-- **`check.py`**: Contains checks used to inspect and verify processed data.
-- **`next.py`**: Contains additional exploratory or intermediate analysis code.
+- **`eda.py`**: Processes MERFISH and WMB metadata, calculates cell-class and brain-region counts, examines missing data, and generates percentage tables used by the prediction model.
 
 ### Visualization
 
-- **`visualize.py`**: Generates visualizations from the exploratory data analysis.
-- **`visualize2.py`**: Generates visualizations for the WMB dataset.
 - **`visualizations.py`**: Generates MERFISH exploratory data visualizations using the processed CSV files.
 - **`prediction_visualizations.py`**: Generates visualizations of the predicted WMB brain-region distributions.
 - **`validation_visualizations.py`**: Analyzes and visualizes prediction errors, including absolute error, percentage error, and weighted absolute percentage error.
@@ -138,7 +126,7 @@ cd "/home/jovyan/COURSE_MATERIALS/final project"
 The initial data-processing scripts read the original Allen Institute datasets and generate processed count tables.
 
 ```bash
-python eda_new.py
+python eda.py
 ```
 
 This step processes the MERFISH and WMB metadata and saves the resulting tables in `eda_results/`.
@@ -152,12 +140,6 @@ python visualizations.py
 ```
 
 This generates MERFISH visualizations using the processed CSV files.
-
-Existing WMB visualizations can be generated with:
-
-```bash
-python visualize2.py
-```
 
 ### 3. Generate WMB regional predictions
 
@@ -216,13 +198,7 @@ This runs the project's test program.
 
 ## Model and Evaluation
 
-For each cell class, the model calculates the probability of a cell belonging to each anatomical brain region:
-
-\[
-P(\text{region} \mid \text{cell class}) =
-\frac{\text{cells of that class in the region}}
-{\text{total cells of that class}}
-\]
+For each cell class, the model calculates the probability of a cell belonging to each anatomical brain region.
 
 The probabilities are multiplied by the WMB-10Xv3 cell counts for each shared cell class to estimate regional cell counts.
 
